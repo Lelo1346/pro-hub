@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pro Hub Ultimate</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div id="clock">00:00</div>
+            <div id="date-display">LOADING...</div>
+        </header>
+
+        <main id="tasks-page" class="page active">
+            <div class="progress-section">
+                <div class="progress-container"><div id="progress-fill"></div></div>
+            </div>
+
+            <div class="tabs">
+                <div class="sub-tab active" onclick="switchList('Personal')">Personal</div>
+                <div class="sub-tab" onclick="switchList('Shopping')">Shopping</div>
+                <div class="sub-tab" onclick="switchList('Daily')">Daily</div>
+            </div>
+
+            <div class="input-area">
+                <select id="priorityInput">
+                    <option value="1">Low</option>
+                    <option value="2">Med</option>
+                    <option value="3" selected>High</option>
+                </select>
+                <input type="text" id="taskInput" placeholder="Add task...">
+                <button id="add-btn" onclick="addTask()">+</button>
+            </div>
+
+            <div class="list-header">
+                <span id="list-name">PERSONAL</span>
+                <button class="clear-btn" onclick="clearCompleted()">Clear Done</button>
+            </div>
+            
+            <div id="list-container"></div>
+        </main>
+
+        <main id="focus-page" class="page">
+            <div class="timer-card">
+                <div id="timer-status">FOCUS MODE</div>
+                <div id="timer-display">25:00</div>
+                <div class="timer-controls">
+                    <button onclick="toggleTimer()" id="timer-btn">START</button>
+                    <button onclick="resetTimer()" id="reset-btn">RESET</button>
+                </div>
+                <button id="rain-toggle" onclick="toggleRain()">🌧️ Ambient Rain</button>
+            </div>
+        </main>
+
+        <main id="settings-page" class="page">
+            <section class="settings-group">
+                <h3>Themes</h3>
+                <div class="theme-grid">
+                    <div class="theme-opt" style="background: #6366f1;" onclick="setTheme('#6366f1')"></div>
+                    <div class="theme-opt" style="background: #10b981;" onclick="setTheme('#10b981')"></div>
+                    <div class="theme-opt" style="background: #f43f5e;" onclick="setTheme('#f43f5e')"></div>
+                    <div class="theme-opt" style="background: #f59e0b;" onclick="setTheme('#f59e0b')"></div>
+                </div>
+            </section>
+
+            <section class="settings-group">
+                <h3>Data & Backup</h3>
+                <button class="util-btn" onclick="exportData()">Backup to Clipboard</button>
+                <button class="util-btn" onclick="importData()">Restore from Clipboard</button>
+                <button class="danger-btn" onclick="resetAllData()">Wipe All Data</button>
+            </section>
+        </main>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active" id="nav-tasks" onclick="showPage('tasks')">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Tasks</span>
+            </div>
+            <div class="nav-item" id="nav-focus" onclick="showPage('focus')">
+                <span class="nav-icon">⏱️</span>
+                <span class="nav-text">Focus</span>
+            </div>
+            <div class="nav-item" id="nav-settings" onclick="showPage('settings')">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Settings</span>
+            </div>
+        </nav>
+    </div>
+
+    <audio id="rain-audio" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
